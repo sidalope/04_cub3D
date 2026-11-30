@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:49 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/16 20:35:55 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/11/25 15:31:26 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@
 # define ERR_INVALID_COLOUR_CONFIG "Malformed .cub colour config"
 # define ERR_INIT "Could not initialize"
 # define ERR_DOUBLE_CONFIG "Setting already exists for this config specifier"
+
 # define KEY_ESC 65307
 
 # include <stdio.h>
@@ -64,8 +65,8 @@ typedef enum e_side
 typedef struct s_config
 {
 	char	**map;			// NULL-terminated, rows padded with spaces to map_w
-	int		map_w;
-	int		map_h;
+	size_t	map_w;
+	size_t	map_h;
 	int		spawn_x;		// column
 	int		spawn_y;		// row; the letter on the map is replaced with '0'
 	t_side	spawn_dir;
@@ -73,6 +74,7 @@ typedef struct s_config
 	int		floor_color;	// (r << 16) | (g << 8) | b
 	int		ceil_color;
 	char	*config_buf;
+	t_list	*map_lines;
 }	t_config;
 
 /* rendering side */
@@ -130,13 +132,17 @@ void		parse_map(t_game *game, int fd);
 
 void		parse_colour(t_game *game, char *rgb, int index);
 // void		validate_textures(t_game *game);
+void		validate_map(t_game *game);
 void		stub_config(t_config *cfg);
 
 // Rendering
-
 void		put_pixel(t_img *img, int x, int y, int color);
 int			render_frame(t_game *game);
 int			key_press(int keycode, t_game *game);
 int			close_game(t_game *game);
+
+// Debugging utils
+void		debug_print_configs(t_config *game);
+void		debug_print_llist(t_list **list);
 
 #endif

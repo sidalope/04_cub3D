@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 19:30:28 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/16 19:30:53 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/11/25 15:18:25 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,13 @@
 
 void	strip_newline(char *str)
 {
-	int	len;
+	size_t	len;
 
 	len = 0;
+	if (!str)
+		return ;
 	len = ft_strlen(str);
-	if (len && str[len - 1] == '\n')
+	if (len && (str[len - 1] == '\n' || str[len - 1] == '\r'))
 		str[len - 1] = '\0';
+	return ;
 }

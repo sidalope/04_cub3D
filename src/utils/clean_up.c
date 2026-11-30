@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 15:04:43 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/16 14:05:59 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/11/30 13:08:19 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,4 +38,8 @@ void	clean_up(t_game *game)
 		close(game->cub_fd);
 	free(game->config.config_buf);
 	get_next_line(-1, &i);
+	if(game->config.map_lines)
+		ft_lstclear(&game->config.map_lines, free);
+	// destroy game->config.map
+
 }

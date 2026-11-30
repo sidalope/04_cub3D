@@ -6,7 +6,7 @@
 #    By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/11 11:28:24 by abisiani          #+#    #+#              #
-#    Updated: 2026/11/16 19:31:20 by abisiani         ###   ########.fr        #
+#    Updated: 2026/11/25 15:43:05 by abisiani         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,17 +31,20 @@ TEST_DIR 	= tests
 OBJ_DIR 	= obj
 
 MAIN_FILES		= cub3d.c
+DEBUG_FILES		= debug_print_configs.c debug_print_llist.c
 ERROR_FILES		= error.c
 UTILS_FILES		= clean_up.c ft_atoi_cub3d.c is_whitespace.c skip_whitespace.c \
 					strip_newline.c
 INIT_FILES		= init.c init_mlx.c
-PARSING_FILES	= parse_cub.c parse_configs.c parse_colours.c parse_map.c
+PARSING_FILES	= parse_cub.c parse_configs.c parse_colours.c map_parse.c\
+					map_validation.c
 TEST_FILES		= test.c
 
 RENDER_FILES	= stub_config.c screen.c draw.c hooks.c
 
 MAIN 		= $(addprefix $(SRC_DIR)/, $(MAIN_FILES))
 SRC 		= $(addprefix $(SRC_DIR)/, $(SRC_FILES))\
+				$(addprefix $(SRC_DIR)/debug/, $(DEBUG_FILES))\
 				$(addprefix $(SRC_DIR)/error/, $(ERROR_FILES))\
 				$(addprefix $(SRC_DIR)/utils/, $(UTILS_FILES))\
 				$(addprefix $(SRC_DIR)/init/, $(INIT_FILES))\

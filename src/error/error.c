@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 13:30:17 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/16 19:30:14 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/11/25 15:19:11 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ void	exit_error(t_game *game, char *context, char *error_id)
 	ft_putstr_fd("Error\n", STDERR_FILENO);
 	if (context)
 	{
-		strip_newline(context);
 		ft_putstr_fd(context, STDERR_FILENO);
 		ft_putstr_fd(": ", STDERR_FILENO);
 	}
@@ -34,7 +33,6 @@ void	exit_syserror(t_game *game, char *context, char *error_id)
 	ft_putstr_fd("Error\n", STDERR_FILENO);
 	if (context)
 	{
-		strip_newline(context);
 		ft_putstr_fd(context, STDERR_FILENO);
 	}
 	perror(error_id);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abisiani <abisani@student.42berlin.de>     +#+  +:+       +#+        */
+/*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 15:15:17 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/14 17:51:45 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/11/24 11:32:05 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,17 +73,7 @@ void	ft_lstdelone(t_list *lst, void (*del)(void*));
 void	ft_lstclear(t_list **lst, void (*del)(void*));
 void	ft_lstiter(t_list *lst, void (*f)(void *));
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
-
-// ft_printf functions
-int		ft_printf(const char *format, ...);
 int		ft_intlen(int n);
-int		print_c(int c);
-int		print_s(char *s);
-int		print_p(void *ptr);
-int		print_di(int n);
-int		print_u(unsigned int n);
-int		print_x(unsigned int n);
-int		print_x_cap(unsigned int n);
 
 // get_next_line functions
 char	*get_next_line(int fd, int *err);
