@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 19:31:53 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/30 13:32:38 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:23:41 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,14 @@ static void	save_map(t_game *game)
 	tmp = game->config.map_lines;
 	game->config.map = ft_calloc(game->config.map_h + 1, sizeof(char *));
 	if (!game->config.map)
-			exit_syserror(game, "parse_map: save_map", ERR_MALLOC);
+		exit_syserror(game, "parse_map: save_map", ERR_MALLOC);
 	while (tmp)
 	{
-		game->config.map[i] = ft_strdup(tmp->content);
+		game->config.map[i] = calloc(ft_strlen(tmp->content) + 1, 1);
 		if (!game->config.map[i])
 			exit_syserror(game, "parse_map: save_map", ERR_MALLOC);
+		ft_memset(game->config.map[i], ' ', game->config.map_w);
+		ft_memcpy(game->config.map[i], tmp->content, ft_strlen(tmp->content));
 		tmp = tmp->next;
 		i++;
 	}
@@ -81,6 +83,7 @@ void	parse_map(t_game *game, int fd)
 	ft_lstclear(&game->config.map_lines, free);
 	game->config.map_lines = NULL;
 
-	debug_print_configs(&game->config);
 	validate_map(game);
+	
+	debug_print_configs(game);
 }

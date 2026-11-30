@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:49 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/25 15:31:26 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:23:54 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,7 +133,6 @@ void		parse_map(t_game *game, int fd);
 void		parse_colour(t_game *game, char *rgb, int index);
 // void		validate_textures(t_game *game);
 void		validate_map(t_game *game);
-void		stub_config(t_config *cfg);
 
 // Rendering
 void		put_pixel(t_img *img, int x, int y, int color);
@@ -142,7 +141,7 @@ int			key_press(int keycode, t_game *game);
 int			close_game(t_game *game);
 
 // Debugging utils
-void		debug_print_configs(t_config *game);
+void		debug_print_configs(t_game *game);
 void		debug_print_llist(t_list **list);
 
 #endif

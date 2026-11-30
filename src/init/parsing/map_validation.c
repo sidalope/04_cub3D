@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:30:10 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/30 13:22:30 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:26:21 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,23 +18,15 @@ val number of players
 val wall integrity
 */
 
-/*
-	make sure the map is at least three lines high and three columns wide
-	for every map line
-		look at every character
-			if it's in the first or last line
-				it must be either ' ' or 1
-			if it's 0 it must not touch a ' '
-	
-*/
+/* Check that no player or floor tiles are touching empty space */
 static void	validate_map_walls(t_game *game, char** map)
 {
 	size_t	i;
 	size_t	ii;
 
 	ii = 0;
-	i = 0;
-	while (map[i])
+	i = -1;
+	while (map[++i])
 	{
 		while (map[i][ii])
 		{
@@ -43,7 +35,8 @@ static void	validate_map_walls(t_game *game, char** map)
 				if (map[i][ii] != ' ' && map[i][ii] != '1')
 					exit_error(game, map[i], ERR_INVALID_CUB);
 			}
-			else if (map[i][ii] == '0')
+			else if (map[i][ii] == '0' || map[i][ii] == 'N'
+				|| map[i][ii] == 'S' || map[i][ii] == 'E' || map[i][ii] == 'W')
 			{	
 				if (map[i][ii + 1] == ' ' || map[i][ii - 1] == ' '
 					|| map[i + 1][ii] == ' ' || map[i - 1][ii] == ' ')
@@ -52,7 +45,6 @@ static void	validate_map_walls(t_game *game, char** map)
 			ii++;
 		}
 		ii = 0;
-		i++;
 	}
 }
 
@@ -89,6 +81,8 @@ static void	validate_map_content(t_game *game)
 
 void	validate_map(t_game *game)
 {
+	if (game->config.map_w < 3 || game->config.map_h < 3)
+		exit_error(game, "Map must be at least 3x3 tiles", ERR_INVALID_CUB);
 	validate_map_content(game);
 	validate_map_walls(game, game->config.map);
 }
