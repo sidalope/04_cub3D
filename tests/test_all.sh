@@ -73,5 +73,26 @@ for cub in maps/invalid/*; do
 	test_invalid "$cub"
 done
 
+PERM_DIR=output/perm
+
+cleanup_perm() {
+	chmod -R u+rw "$PERM_DIR" 2>/dev/null
+	rm -rf "$PERM_DIR"
+}
+
+if [ "$(id -u)" -eq 0 ]; then
+	report "SKIP: permission tests (running as root, chmod has no effect)"
+else
+	trap cleanup_perm EXIT
+	mkdir -p "$PERM_DIR"
+	cp maps/valid/subject_map.cub "$PERM_DIR/no_read.cub"
+	cp textures/test/north.xpm "$PERM_DIR/no_read.xpm"
+	sed "s#^NO .*#NO $PERM_DIR/no_read.xpm#" maps/valid/subject_map.cub \
+		> "$PERM_DIR/no_read_texture.cub"
+	chmod 000 "$PERM_DIR/no_read.cub" "$PERM_DIR/no_read.xpm"
+	test_invalid "$PERM_DIR/no_read.cub"
+	test_invalid "$PERM_DIR/no_read_texture.cub"
+fi
+
 report "--- $passed passed, $failed failed ---"
 [ "$failed" -eq 0 ]
