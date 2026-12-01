@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:49 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/30 17:23:54 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/01 10:44:27 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,8 +65,8 @@ typedef enum e_side
 typedef struct s_config
 {
 	char	**map;			// NULL-terminated, rows padded with spaces to map_w
-	size_t	map_w;
-	size_t	map_h;
+	int		map_w;
+	int		map_h;
 	int		spawn_x;		// column
 	int		spawn_y;		// row; the letter on the map is replaced with '0'
 	t_side	spawn_dir;

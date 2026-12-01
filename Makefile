@@ -6,7 +6,7 @@
 #    By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/11 11:28:24 by abisiani          #+#    #+#              #
-#    Updated: 2026/11/30 16:55:35 by abisiani         ###   ########.fr        #
+#    Updated: 2026/12/01 10:45:20 by abisiani         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,7 +37,7 @@ UTILS_FILES		= clean_up.c ft_atoi_cub3d.c is_whitespace.c skip_whitespace.c \
 					strip_newline.c
 INIT_FILES		= init.c init_mlx.c
 PARSING_FILES	= parse_cub.c parse_configs.c parse_colours.c map_parse.c\
-					map_validation.c fill_map.c
+					map_validation.c
 TEST_FILES		= test.c
 
 RENDER_FILES	= stub_config.c screen.c draw.c hooks.c

@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 19:31:53 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/30 17:23:41 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/01 10:45:54 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,23 @@
 static void	save_map(t_game *game)
 {
 	int		i;
+	int		line_len;
 	t_list	*tmp;
 
 	i = 0;
+	line_len = 0;
 	tmp = game->config.map_lines;
+	
+	game->config.map_h = ft_lstsize(tmp);
 	game->config.map = ft_calloc(game->config.map_h + 1, sizeof(char *));
 	if (!game->config.map)
 		exit_syserror(game, "parse_map: save_map", ERR_MALLOC);
 	while (tmp)
 	{
-		game->config.map[i] = calloc(ft_strlen(tmp->content) + 1, 1);
+		line_len = ft_strlen(tmp->content);
+		if (line_len > game->config.map_w)
+			game->config.map_w = line_len;
+		game->config.map[i] = calloc(line_len + 1, 1);
 		if (!game->config.map[i])
 			exit_syserror(game, "parse_map: save_map", ERR_MALLOC);
 		ft_memset(game->config.map[i], ' ', game->config.map_w);
@@ -32,6 +39,19 @@ static void	save_map(t_game *game)
 		tmp = tmp->next;
 		i++;
 	}
+}
+
+static int	is_blank(char *map_line)
+{
+	if (!map_line)
+		return (0);
+	while (*map_line)
+	{
+		if (!is_whitespace(*map_line))
+			return (0);
+		map_line++;
+	}
+	return (1);
 }
 
 static void	read_map(t_game *game, char *map_line, int fd)
@@ -43,10 +63,11 @@ static void	read_map(t_game *game, char *map_line, int fd)
 	while (map_line)
 	{
 		strip_newline(map_line);
-		if (!*map_line)
-			break ;		
-		if (ft_strlen(map_line) > game->config.map_w)
-			game->config.map_w = ft_strlen(map_line);
+		if (!*map_line || is_blank(map_line))
+		{
+			free(map_line);
+			break ;
+		}
 		node = ft_lstnew(map_line);
 		if (!node)
 		{
@@ -54,7 +75,6 @@ static void	read_map(t_game *game, char *map_line, int fd)
 			exit_syserror(game, "read_map: ft_lstnew()", ERR_MALLOC);
 		}
 		ft_lstadd_back(&game->config.map_lines, node);
-		game->config.map_h += 1;
 		map_line = get_next_line(fd, &gnl_err);
 	}
 	if (gnl_err)
@@ -77,12 +97,11 @@ void	parse_map(t_game *game, int fd)
 		exit_syserror(game, "parse_map: get_next_line()", ERR_MALLOC);
 	else if (!map_line)
 		exit_error(game, "parse_map: No map specified", ERR_INVALID_CUB);
-
 	read_map(game, map_line, fd);
+	debug_print_configs(game);
 	save_map(game);
 	ft_lstclear(&game->config.map_lines, free);
 	game->config.map_lines = NULL;
-
 	validate_map(game);
 	
 	debug_print_configs(game);

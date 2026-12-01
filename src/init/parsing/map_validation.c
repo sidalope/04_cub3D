@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:30:10 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/30 17:26:21 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/01 10:51:07 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,16 +48,26 @@ static void	validate_map_walls(t_game *game, char** map)
 	}
 }
 
-static int	validate_chars(char *str, int *n_players)
+static int	validate_chars(t_game *game, char *str, int row_n, int *n_players)
 {
-	while (*str)
+	int		col;
+
+	col = 0;
+	while (str[col])
 	{
-		if (*str != ' ' && *str != '1' && *str != '0' && *str != 'N' 
-			&& *str != 'E' && *str != 'S' && *str != 'W')
+		if (str[col] != ' ' && str[col] != '1' && str[col] != '0'
+			&& str[col] != 'N' && str[col] != 'E' && str[col] != 'S'
+			&& str[col] != 'W')
 			return (0);
-		if (*str == 'N' || *str == 'E' || *str == 'S' || *str == 'W')
+		if (str[col] == 'N' || str[col] == 'E' || str[col] == 'S' 
+			|| str[col] == 'W')
+		{
 			*n_players += 1;
-		str++;
+			game->config.spawn_x = col;
+			game->config.spawn_y = row_n;
+			game->config.spawn_dir = str[col];
+		}
+		col++;
 	}
 	return (1);
 }
@@ -71,7 +81,7 @@ static void	validate_map_content(t_game *game)
 	n_players = 0;
 	while (game->config.map[i] && n_players < 2)
 	{
-		if (!validate_chars(game->config.map[i], &n_players))
+		if (!validate_chars(game, game->config.map[i], i, &n_players))
 			exit_error(game, game->config.map[i], ERR_INVALID_CUB);
 		i++;
 	}

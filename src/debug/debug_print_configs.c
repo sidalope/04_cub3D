@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 13:09:54 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/30 16:47:04 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/01 10:44:37 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,15 @@ static void	print_map(t_game *game)
 
 	i = 0;
 	printf("\n~ Map ~\n");
-	printf("map height: %li\n", game->config.map_h);
-	printf("map width: %li\n", game->config.map_w);
+	printf("map height: %i\n", game->config.map_h);
+	printf("map width: %i\n", game->config.map_w);
 	printf("\n");
 	while (game->config.map && game->config.map[i])
 	{
 		printf("|%s|\n", game->config.map[i]);
 		i++;
 	}
+	printf("\n");
 }
 
 void	debug_print_configs(t_game *game)
@@ -38,4 +39,7 @@ void	debug_print_configs(t_game *game)
 	printf("ceiling colour: %i\n", game->config.ceil_color);
 	printf("floor colour: %i\n", game->config.floor_color);
 	print_map(game);
+	printf("spawn x: %i\n", game->config.spawn_x);
+	printf("spawn y: %i\n", game->config.spawn_y);
+	printf("spawn dir: %c\n", game->config.spawn_dir);
 }
