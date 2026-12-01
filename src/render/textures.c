@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   textures.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoneil <aoneil@student.42.fr>              +#+  +:+       +#+        */
+/*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:58:17 by aoneil            #+#    #+#             */
-/*   Updated: 2026/11/28 17:02:22 by aoneil           ###   ########.fr       */
+/*   Updated: 2026/12/01 12:31:20 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static void	load_one(t_game *game, t_img *tex, char *path)
 	tex->ptr = mlx_xpm_file_to_image(game->mlx, path, &tex->width,
 			&tex->height);
 	if (!tex->ptr)
-		exit_error(game, path, ": cannot load texture");
+		exit_error(game, path, "cannot load texture");
 	tex->addr = mlx_get_data_addr(tex->ptr, &tex->bpp, &tex->line_len,
 			&tex->endian);
 }

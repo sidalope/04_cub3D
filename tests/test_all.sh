@@ -1,10 +1,10 @@
 #!/bin/bash
 
-cd tests || exit 1
+cd "$(dirname "$0")/.." || exit 1
 
-BIN=../cub3D
+BIN=./cub3D
 RUN_SECONDS=0.2
-LOG=output/all_out.txt
+LOG=tests/output/all_out.txt
 
 mkdir -p "$(dirname "$LOG")"
 
@@ -65,15 +65,15 @@ if [ ! -x "$BIN" ]; then
 	exit 1
 fi
 
-for cub in maps/valid/*.cub; do
+for cub in tests/maps/valid/*.cub; do
 	test_valid "$cub"
 done
 
-for cub in maps/invalid/*; do
+for cub in tests/maps/invalid/*; do
 	test_invalid "$cub"
 done
 
-PERM_DIR=output/perm
+PERM_DIR=tests/output/perm
 
 cleanup_perm() {
 	chmod -R u+rw "$PERM_DIR" 2>/dev/null
@@ -85,9 +85,9 @@ if [ "$(id -u)" -eq 0 ]; then
 else
 	trap cleanup_perm EXIT
 	mkdir -p "$PERM_DIR"
-	cp maps/valid/subject_map.cub "$PERM_DIR/no_read.cub"
-	cp textures/test/north.xpm "$PERM_DIR/no_read.xpm"
-	sed "s#^NO .*#NO $PERM_DIR/no_read.xpm#" maps/valid/subject_map.cub \
+	cp tests/maps/valid/subject_map.cub "$PERM_DIR/no_read.cub"
+	cp tests/textures/test/north.xpm "$PERM_DIR/no_read.xpm"
+	sed "s#^NO .*#NO $PERM_DIR/no_read.xpm#" tests/maps/valid/subject_map.cub \
 		> "$PERM_DIR/no_read_texture.cub"
 	chmod 000 "$PERM_DIR/no_read.cub" "$PERM_DIR/no_read.xpm"
 	test_invalid "$PERM_DIR/no_read.cub"

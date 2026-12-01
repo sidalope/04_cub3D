@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 14:22:28 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/01 11:33:09 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:31:12 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,4 +29,7 @@ void	init(t_game *game, char *cub_file)
 		exit_syserror(game, cub_file, ERR_FILEOP);
 	parse_cub_file(game);
 	init_mlx(game);
+	load_textures(game);
+	init_player(game);
+	init_screen(game);
 }

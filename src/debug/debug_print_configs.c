@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 13:09:54 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/01 10:44:37 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:54:08 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,14 +32,15 @@ static void	print_map(t_game *game)
 void	debug_print_configs(t_game *game)
 {
 	printf("\n~ Configs ~\n");
-	printf("texture file 1: %s\n", game->tex[0].addr);
-	printf("texture file 2: %s\n", game->tex[1].addr);
-	printf("texture file 3: %s\n", game->tex[2].addr);
-	printf("texture file 4: %s\n", game->tex[3].addr);
+	printf("texture file 1: %s\n", game->config.tex[0]);
+	printf("texture file 2: %s\n", game->config.tex[1]);
+	printf("texture file 3: %s\n", game->config.tex[2]);
+	printf("texture file 4: %s\n", game->config.tex[3]);
+	printf("\n");
 	printf("ceiling colour: %i\n", game->config.ceil_color);
 	printf("floor colour: %i\n", game->config.floor_color);
 	print_map(game);
 	printf("spawn x: %i\n", game->config.spawn_x);
 	printf("spawn y: %i\n", game->config.spawn_y);
-	printf("spawn dir: %c\n", game->config.spawn_dir);
+	printf("spawn dir: %i\n", game->config.spawn_dir);
 }

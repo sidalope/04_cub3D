@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 19:31:53 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/01 11:02:22 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/01 13:04:44 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,8 +64,6 @@ static void	save_map(t_game *game)
 	while (tmp)
 	{
 		line_len = ft_strlen(tmp->content);
-		if (line_len > game->config.map_w)
-			game->config.map_w = line_len;
 		game->config.map[i] = calloc(line_len + 1, 1);
 		if (!game->config.map[i])
 			exit_syserror(game, "parse_map: save_map", ERR_MALLOC);
@@ -90,6 +88,8 @@ static void	read_map(t_game *game, char *map_line, int fd)
 			free(map_line);
 			break ;
 		}
+		if ((int)ft_strlen(map_line) > game->config.map_w)
+			game->config.map_w = (int)ft_strlen(map_line);
 		node = ft_lstnew(map_line);
 		if (!node)
 		{

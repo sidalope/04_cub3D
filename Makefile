@@ -6,7 +6,7 @@
 #    By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/11 11:28:24 by abisiani          #+#    #+#              #
-#    Updated: 2026/12/01 11:32:49 by abisiani         ###   ########.fr        #
+#    Updated: 2026/12/01 12:38:51 by abisiani         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,15 +33,15 @@ OBJ_DIR 	= obj
 MAIN_FILES		= cub3d.c
 DEBUG_FILES		= debug_print_configs.c debug_print_llist.c
 ERROR_FILES		= error.c
-UTILS_FILES		= clean_up.c ft_atoi_cub3d.c is_whitespace.c skip_whitespace.c \
-					strip_newline.c
+UTILS_FILES		= clean_up.c ft_atoi_cub3d.c is_whitespace.c skip_whitespace.c\
+					strip_newline.c strip_whitespace.c
 INIT_FILES		= init.c init_mlx.c
 PARSING_FILES	= parse_cub.c parse_configs.c parse_colours.c map_parse.c\
 					map_validation.c
 TEST_FILES		= test.c
 
-RENDER_FILES	= stub_config.c screen.c draw.c hooks.c init_player.c \
-				raycast.c draw_walls.c move.c textures.c
+RENDER_FILES	= screen.c draw.c hooks.c init_player.c raycast.c draw_walls.c\
+					move.c textures.c
 
 MAIN 		= $(addprefix $(SRC_DIR)/, $(MAIN_FILES))
 SRC 		= $(addprefix $(SRC_DIR)/, $(SRC_FILES))\
@@ -111,12 +111,12 @@ valgrind: $(NAME)
 	$(info MAP=tests/maps/valid/cheese_maze.cub)
 	$(info make valgrind TEST_MAP=$$MAP)
 	$(info )
-	valgrind \
-		--leak-check=full \
-		--show-leak-kinds=all \
-		--track-fds=yes \
-		--errors-for-leak-kinds=all \
-		--log-file="tests/output/single_valgrind.txt" \
+	valgrind\
+		--leak-check=full\
+		--show-leak-kinds=all\
+		--track-fds=yes\
+		--errors-for-leak-kinds=all\
+		--log-file="tests/output/single_valgrind.txt"\
 		./cub3D $(TEST_MAP)
 
 FORCE:

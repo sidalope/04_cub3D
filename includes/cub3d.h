@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:49 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/01 11:32:53 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:42:08 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,17 +72,17 @@ typedef enum e_side
 	E
 }	t_side;
 
-/* filled by the parser */
+
 typedef struct s_config
 {
-	char	**map;			// NULL-terminated, rows padded with spaces to map_w
+	char	**map;
 	int		map_w;
 	int		map_h;
-	int		spawn_x;		// column
-	int		spawn_y;		// row; the letter on the map is replaced with '0'
+	int		spawn_x;
+	int		spawn_y;
 	t_side	spawn_dir;
-	char	*tex[4];		// texture paths, indexed by t_side
-	int		floor_color;	// (r << 16) | (g << 8) | b
+	char	*tex[4];
+	int		floor_color;
 	int		ceil_color;
 	char	*config_buf;
 	t_list	*map_lines;
@@ -158,16 +158,15 @@ int				ft_atoi_cub3d(const char *str);
 int				is_whitespace(char c);
 char			*skip_whitespace(char *str);
 void			strip_newline(char *str);
+void			strip_space_and_newl(char *str);
 
 // Initialisation
 void			init(t_game *game, char *cub_file);
 void			init_mlx(t_game	*game);
 void			init_screen(t_game *game);
-
 void			parse_cub_file(t_game *game);
 void			parse_configs(t_game *game, int fd);
 void			parse_map(t_game *game, int fd);
-
 void			parse_colour(t_game *game, char *rgb, int index);
 // void		validate_textures(t_game *game);
 void			validate_map(t_game *game);

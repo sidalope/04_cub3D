@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 19:32:10 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/16 20:35:01 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:48:31 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static int	parse_config_str(t_game *game, char *line)
 	type = get_line_type(line);
 	if (type == EMPTY_LINE)	
 		return (2);
-	if ((type == F_LINE && game->config.floor_color != -1) \
+	if ((type == F_LINE && game->config.floor_color != -1)
 		|| (type == C_LINE && game->config.ceil_color != -1))
 		return (0);
 	if (type == F_LINE && game->config.floor_color == -1)
@@ -53,7 +53,8 @@ static int	parse_config_str(t_game *game, char *line)
 	{
 		if(game->config.tex[type] != 0)
 			exit_error(game, line, ERR_DOUBLE_CONFIG);
-		game->config.tex[type] = ft_strdup(line);
+		strip_space_and_newl(line + 2);
+		game->config.tex[type] = ft_strdup(skip_whitespace(line + 2));
 		if (!game->config.tex[type])
 			exit_error(game, "parse_config_str(): ft_strdup(): ", ERR_MALLOC);
 		return (1);
@@ -97,10 +98,7 @@ void	parse_configs(t_game *game, int fd)
 		game->config.config_buf = get_next_line(fd, &gnl_error);
 	}
 	if (gnl_error)
-	{
-		// Needs more clarity
-		exit_error(game, "malformed .cub config line: ", ERR_INVALID_CUB);
-	}
+		exit_error(game, "parse_configs", ERR_MALLOC);
 	if (n_params)
-		exit_error(game, "missing config params: ", ERR_INVALID_CUB);
+		exit_error(game, "missing config params", ERR_INVALID_CUB);
 }

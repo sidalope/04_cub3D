@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:30:10 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/01 10:51:07 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:53:41 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,18 @@ static void	validate_map_walls(t_game *game, char** map)
 	}
 }
 
+static void	set_player_dir(t_game *game, char dir)
+{
+	if (dir == 'N')
+		game->config.spawn_dir = N;
+	else if (dir == 'S')
+		game->config.spawn_dir = S;
+	else if (dir == 'E')
+		game->config.spawn_dir = E;
+	else if (dir == 'W')
+		game->config.spawn_dir = W;
+}
+
 static int	validate_chars(t_game *game, char *str, int row_n, int *n_players)
 {
 	int		col;
@@ -65,7 +77,7 @@ static int	validate_chars(t_game *game, char *str, int row_n, int *n_players)
 			*n_players += 1;
 			game->config.spawn_x = col;
 			game->config.spawn_y = row_n;
-			game->config.spawn_dir = str[col];
+			set_player_dir(game, str[col]);
 		}
 		col++;
 	}

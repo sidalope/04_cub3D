@@ -1,7 +1,7 @@
-NO textures/matrix.xpm
-SO textures/matrix.xpm
-WE textures/matrix.xpm
-EA textures/matrix.xpm
+NO tests/textures/matrix.xpm
+SO tests/textures/matrix.xpm
+WE tests/textures/matrix.xpm
+EA tests/textures/matrix.xpm
 
 F 0,0,0
 C 0,0,0

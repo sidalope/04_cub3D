@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 15:04:43 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/01 11:33:57 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:08:20 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,5 +47,4 @@ void	clean_up(t_game *game)
 	if(game->config.map_lines)
 		ft_lstclear(&game->config.map_lines, free);
 	// destroy game->config.map
-
 }
