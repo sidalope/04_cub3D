@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   draw.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aoneil <aoneil@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 16:57:55 by aoneil            #+#    #+#             */
+/*   Updated: 2026/11/28 16:57:57 by aoneil           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 static void	draw_background(t_game *game)
@@ -26,6 +38,7 @@ static void	draw_background(t_game *game)
 int	render_frame(t_game *game)
 {
 	draw_background(game);
+	draw_walls(game);
 	mlx_put_image_to_window(game->mlx, game->win, game->screen.ptr, 0, 0);
 	return (0);
 }

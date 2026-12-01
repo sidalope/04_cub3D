@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:49 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/01 10:44:27 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:32:53 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,16 @@
 # define ERR_DOUBLE_CONFIG "Setting already exists for this config specifier"
 
 # define KEY_ESC 65307
+# define FOV 0.66
+# define KEY_W 119
+# define KEY_S 115
+# define MOVE_SPEED 0.1
+# define KEY_A 97
+# define KEY_D 100
+# define MARGIN 0.2
+# define KEY_LEFT 65361
+# define KEY_RIGHT 65363
+# define ROT_SPEED 0.25
 
 # include <stdio.h>
 # include <errno.h>
@@ -35,6 +45,7 @@
 # include <fcntl.h>
 # include "libft.h"
 # include "mlx.h"
+# include <math.h>
 
 /*
 t_config_line and t_side can be conflated in
@@ -99,6 +110,33 @@ typedef struct s_player
 	double	plane_y;
 }	t_player;
 
+typedef struct s_ray
+{
+	double	dir_x;
+	double	dir_y;
+	double	delta_x;
+	double	delta_y;
+	double	side_dist_x;
+	double	side_dist_y;
+	double	perp_dist;
+	int		map_x;
+	int		map_y;
+	int		step_x;
+	int		step_y;
+	int		side;
+}	t_ray;
+
+typedef struct	s_col
+{
+	t_img	*tex;
+	int		line_h;
+	int		start;
+	int		end;
+	int		tex_x;
+	double	step;
+	double	tex_pos;
+}	t_col;
+
 typedef struct s_game
 {
 	void		*mlx;
@@ -111,37 +149,44 @@ typedef struct s_game
 }	t_game;
 
 // Error handling
-void		exit_error(t_game *game, char *context, char *error_code);
-void		exit_syserror(t_game *game, char *context, char *error_id);
+void			exit_error(t_game *game, char *context, char *error_code);
+void			exit_syserror(t_game *game, char *context, char *error_id);
 
 // Utils
-void		clean_up(t_game *game);
-int			ft_atoi_cub3d(const char *str);
-int			is_whitespace(char c);
-char		*skip_whitespace(char *str);
-void		strip_newline(char *str);
+void			clean_up(t_game *game);
+int				ft_atoi_cub3d(const char *str);
+int				is_whitespace(char c);
+char			*skip_whitespace(char *str);
+void			strip_newline(char *str);
 
 // Initialisation
-void		init(t_game *game, char *cub_file);
-void		init_mlx(t_game	*game);
-void		init_screen(t_game *game);
+void			init(t_game *game, char *cub_file);
+void			init_mlx(t_game	*game);
+void			init_screen(t_game *game);
 
-void		parse_cub_file(t_game *game);
-void		parse_configs(t_game *game, int fd);
-void		parse_map(t_game *game, int fd);
+void			parse_cub_file(t_game *game);
+void			parse_configs(t_game *game, int fd);
+void			parse_map(t_game *game, int fd);
 
-void		parse_colour(t_game *game, char *rgb, int index);
+void			parse_colour(t_game *game, char *rgb, int index);
 // void		validate_textures(t_game *game);
-void		validate_map(t_game *game);
+void			validate_map(t_game *game);
 
 // Rendering
-void		put_pixel(t_img *img, int x, int y, int color);
-int			render_frame(t_game *game);
-int			key_press(int keycode, t_game *game);
-int			close_game(t_game *game);
+void			put_pixel(t_img *img, int x, int y, int color);
+int				render_frame(t_game *game);
+int				key_press(int keycode, t_game *game);
+int				close_game(t_game *game);
+void			init_player(t_game *game);
+void			cast_ray(t_game *g, t_ray *r, int x);
+void			draw_walls(t_game *g);
+void			move_player(t_game *g, int key);
+void			rotate_player(t_player *p, double angle);
+void			load_textures(t_game *game);
+unsigned int	get_tex_pixel(t_img *tex, int x, int y);
 
 // Debugging utils
-void		debug_print_configs(t_game *game);
-void		debug_print_llist(t_list **list);
+void			debug_print_configs(t_game *game);
+void			debug_print_llist(t_list **list);
 
 #endif

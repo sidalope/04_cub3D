@@ -6,7 +6,7 @@
 #    By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/11 11:28:24 by abisiani          #+#    #+#              #
-#    Updated: 2026/12/01 10:45:20 by abisiani         ###   ########.fr        #
+#    Updated: 2026/12/01 11:32:49 by abisiani         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,7 +40,8 @@ PARSING_FILES	= parse_cub.c parse_configs.c parse_colours.c map_parse.c\
 					map_validation.c
 TEST_FILES		= test.c
 
-RENDER_FILES	= stub_config.c screen.c draw.c hooks.c
+RENDER_FILES	= stub_config.c screen.c draw.c hooks.c init_player.c \
+				raycast.c draw_walls.c move.c textures.c
 
 MAIN 		= $(addprefix $(SRC_DIR)/, $(MAIN_FILES))
 SRC 		= $(addprefix $(SRC_DIR)/, $(SRC_FILES))\
