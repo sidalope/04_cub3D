@@ -1,0 +1,21 @@
+{
+   x11_leaks
+   Memcheck:Leak
+   match-leak-kinds: reachable,possible
+   ...
+   obj:*/libX11.so*
+}
+{
+   xcb_leaks
+   Memcheck:Leak
+   match-leak-kinds: reachable,possible
+   ...
+   obj:*/libxcb.so*
+}
+{
+   xext_leaks
+   Memcheck:Leak
+   match-leak-kinds: reachable,possible
+   ...
+   obj:*/libXext.so*
+}
