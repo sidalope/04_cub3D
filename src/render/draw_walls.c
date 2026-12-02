@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   draw_walls.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
+/*   By: aoneil <aoneil@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:59:39 by aoneil            #+#    #+#             */
-/*   Updated: 2026/12/01 13:05:10 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:04:53 by aoneil           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,7 @@ static void	init_col(t_game *g, t_ray *r, t_col *c)
 		c->start = 0;
 	}
 	if (c->end >= WIN_HEIGHT)
-		c->end = WIN_HEIGHT;
+		c->end = WIN_HEIGHT - 1;
 }
 
 static void	draw_column(t_game *g, int x, t_col *c)
