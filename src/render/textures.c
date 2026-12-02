@@ -17,7 +17,7 @@ static void	load_one(t_game *game, t_img *tex, char *path)
 	tex->ptr = mlx_xpm_file_to_image(game->mlx, path, &tex->width,
 			&tex->height);
 	if (!tex->ptr)
-		exit_error(game, path, "cannot load texture");
+		exit_error(game, path, ERR_XPM_LOAD);
 	tex->addr = mlx_get_data_addr(tex->ptr, &tex->bpp, &tex->line_len,
 			&tex->endian);
 }

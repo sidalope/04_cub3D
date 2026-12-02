@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 09:55:41 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 10:16:49 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:19:29 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ static void	check_pixel_rows(t_game *game, int fd, int *header, char *xpm_line)
 		{
 			close(fd);
 			free(xpm_line);
-			exit_error(game, "Invalid XPM pixel line", ERR_INVALID_CUB);
+			exit_error(game, NULL, ERR_XPM_ROW_LEN);
 		}
 		free(xpm_line);
 		xpm_line = get_next_line(fd, &gnl_err);
@@ -76,9 +76,9 @@ static void	check_pixel_rows(t_game *game, int fd, int *header, char *xpm_line)
 	if (gnl_err || i != header[1])
 		close(fd);
 	if (gnl_err)
-		exit_syserror(game, "check_xpm", ERR_MALLOC);
+		exit_syserror(game, NULL, ERR_READ);
 	if (i != header[1])
-		exit_error(game, "Pixel rows do not match header", ERR_INVALID_CUB);
+		exit_error(game, NULL, ERR_XPM_ROW_COUNT);
 }
 
 static void	check_colour_rows(t_game *game, int fd, int *header)
@@ -95,7 +95,7 @@ static void	check_colour_rows(t_game *game, int fd, int *header)
 		{
 			close(fd);
 			free(xpm_line);
-			exit_error(game, "Invalid XPM colour line", ERR_INVALID_CUB);
+			exit_error(game, NULL, ERR_XPM_COLOUR_LINE);
 		}
 		free(xpm_line);
 		xpm_line = get_next_line(fd, &gnl_err);
@@ -104,9 +104,9 @@ static void	check_colour_rows(t_game *game, int fd, int *header)
 	if (gnl_err || i != header[2])
 		close(fd);
 	if (gnl_err)
-		exit_syserror(game, "check_xpm", ERR_MALLOC);
+		exit_syserror(game, NULL, ERR_READ);
 	if (i != header[2])
-		exit_error(game, "Colour rows do not match header", ERR_INVALID_CUB);
+		exit_error(game, NULL, ERR_XPM_COLOUR_COUNT);
 	check_pixel_rows(game, fd, header, xpm_line);
 }
 
@@ -129,12 +129,12 @@ void	validate_xpm(t_game *game, int fd)
 	if (gnl_err)
 	{
 		close(fd);
-		exit_syserror(game, "check_xpm", ERR_MALLOC);
+		exit_syserror(game, NULL, ERR_READ);
 	}
 	if (!header_ok)
 	{
 		close(fd);
-		exit_error(game, "Invalid XPM header", ERR_INVALID_CUB);
+		exit_error(game, NULL, ERR_XPM_HEADER);
 	}
 	check_colour_rows(game, fd, header);
 }

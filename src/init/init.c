@@ -23,7 +23,7 @@ void	init(t_game *game, char *cub_file)
 {
 	clean_init(game);
 	if (!cub_file)
-		exit_error(game, "Invalid cub file: ", ERR_INIT);
+		exit_error(game, NULL, ERR_USEAGE);
 	game->cub_fd = open(cub_file, O_RDONLY);
 	if (game->cub_fd == -1)
 		exit_syserror(game, cub_file, ERR_FILEOP);

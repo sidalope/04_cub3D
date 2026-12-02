@@ -72,7 +72,7 @@ void	parse_colour(t_game *game, char *config_string, int type)
 	int		colour;
 
 	if (!validate_colour_config_str(config_string, rgb))
-		exit_error(game, config_string, ERR_INVALID_CUB);
+		exit_error(game, config_string, ERR_INVALID_COLOUR_CONFIG);
 	colour = rgb_to_int(rgb);
 	if (type == F_LINE)
 		game->config.floor_color = colour;

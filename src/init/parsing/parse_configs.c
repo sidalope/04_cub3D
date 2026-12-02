@@ -56,7 +56,7 @@ static int	parse_config_str(t_game *game, char *line)
 		strip_space_and_newl(line + 2);
 		game->config.tex[type] = ft_strdup(skip_whitespace(line + 2));
 		if (!game->config.tex[type])
-			exit_error(game, "parse_config_str(): ft_strdup(): ", ERR_MALLOC);
+			exit_syserror(game, NULL, ERR_MALLOC);
 		return (1);
 	}
 	return (0);
@@ -98,7 +98,7 @@ void	parse_configs(t_game *game, int fd)
 		game->config.config_buf = get_next_line(fd, &gnl_error);
 	}
 	if (gnl_error)
-		exit_error(game, "parse_configs", ERR_MALLOC);
+		exit_syserror(game, NULL, ERR_READ);
 	if (n_params)
-		exit_error(game, "missing config params", ERR_INVALID_CUB);
+		exit_error(game, NULL, ERR_CONFIG_MISSING);
 }

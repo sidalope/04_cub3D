@@ -33,14 +33,14 @@ static void	validate_map_walls(t_game *game, char** map)
 			if (i == 0 || ii == 0 || !map[i + 1] || !map[i][ii + 1])
 			{
 				if (map[i][ii] != ' ' && map[i][ii] != '1')
-					exit_error(game, map[i], ERR_INVALID_CUB);
+					exit_error(game, map[i], ERR_MAP_OPEN);
 			}
 			else if (map[i][ii] == '0' || map[i][ii] == 'N'
 				|| map[i][ii] == 'S' || map[i][ii] == 'E' || map[i][ii] == 'W')
 			{	
 				if (map[i][ii + 1] == ' ' || map[i][ii - 1] == ' '
 					|| map[i + 1][ii] == ' ' || map[i - 1][ii] == ' ')
-					exit_error(game, "Unenclosed map area: ", ERR_INVALID_CUB);
+					exit_error(game, map[i], ERR_MAP_OPEN);
 			}
 			ii++;
 		}
@@ -95,17 +95,17 @@ static void	validate_map_content(t_game *game)
 	while (game->config.map[i] && n_players < 2)
 	{
 		if (!validate_chars(game, game->config.map[i], i, &n_players))
-			exit_error(game, game->config.map[i], ERR_INVALID_CUB);
+			exit_error(game, game->config.map[i], ERR_MAP_CHAR);
 		i++;
 	}
 	if (!n_players || n_players > 1)
-		exit_error(game, "Map must contain exactly one player", ERR_INVALID_CUB);
+		exit_error(game, NULL, ERR_MAP_PLAYERS);
 }
 
 void	validate_map(t_game *game)
 {
 	if (game->config.map_w < 3 || game->config.map_h < 3)
-		exit_error(game, "Map must be at least 3x3 tiles", ERR_INVALID_CUB);
+		exit_error(game, NULL, ERR_MAP_SIZE);
 	validate_map_content(game);
 	validate_map_walls(game, game->config.map);
 }

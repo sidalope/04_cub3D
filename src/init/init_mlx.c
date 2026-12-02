@@ -29,8 +29,8 @@ void	init_mlx(t_game	*game)
 {
 	game->mlx = mlx_init();
 	if (!game->mlx)
-		exit_syserror(game, NULL, ERR_MLX_INIT);
+		exit_error(game, NULL, ERR_MLX_INIT);
 	game->win = mlx_new_window(game->mlx, WIN_WIDTH, WIN_HEIGHT, "cub3D");
 	if (!game->win)
-		exit_syserror(game, NULL, ERR_MLX_WIN);
+		exit_error(game, NULL, ERR_MLX_WIN);
 }

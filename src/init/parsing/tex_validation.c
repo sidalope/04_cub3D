@@ -38,9 +38,9 @@ void	validate_textures(t_game *game)
 		tex = game->config.tex[i];
 		len = ft_strlen(tex);
 		if (len < 5)
-			exit_error(game, "Invalid texture definition", ERR_INVALID_CUB);
+			exit_error(game, tex, ERR_TEX_EXT);
 		if (!ft_strnstr(&tex[len - 4], ".xpm", 4))
-			exit_error(game, "Invalid texture definition", ERR_INVALID_CUB);
+			exit_error(game, tex, ERR_TEX_EXT);
 		open_and_check_xpm(game, tex);
 		i++;
 	}

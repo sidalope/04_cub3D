@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:49 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 10:13:51 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:44:06 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,30 @@
 # define WIN_WIDTH 600
 # define WIN_HEIGHT 400
 // make syscall err codes more explicit
-# define ERR_MALLOC "malloc"
-# define ERR_FILEOP "file operation"
+# define ERR_MALLOC "Malloc failure"
+# define ERR_READ "Read failure"
 # define ERR_USEAGE "Useage: ./cub3d <path>/<map name>.cub"
 # define ERR_MLX_INIT "mlx initialisation failure"
 # define ERR_MLX_WIN "mlx window initialisation failure"
 # define ERR_MLX_IMG "mlx_new_image failed"
-# define ERR_INVALID_CUB "Malformed .cub file"
-# define ERR_INVALID_COLOUR_CONFIG "Malformed .cub colour config"
-# define ERR_INIT "Could not initialize"
+# define ERR_FILEOP "Cannot open file"
 # define ERR_DOUBLE_CONFIG "Setting already exists for this config specifier"
+# define ERR_CONFIG_MISSING "Missing config line"
+# define ERR_CONFIG_UNKNOWN "Unknown config line"
+# define ERR_INVALID_COLOUR_CONFIG "Malformed .cub colour config"
+# define ERR_TEX_EXT "Texture must be an .xpm file"
+# define ERR_MAP_NONE "No map found"
+# define ERR_MAP_CHAR "Invalid character in map"
+# define ERR_MAP_PLAYERS "Map must contain exactly one player"
+# define ERR_MAP_OPEN "Map is not enclosed by walls"
+# define ERR_MAP_SIZE "Map must be at least 3x3"
+# define ERR_MAP_TRAILING "Unexpected content after map"
+# define ERR_XPM_HEADER "XPM: invalid header"
+# define ERR_XPM_COLOUR_LINE "XPM: invalid colour line"
+# define ERR_XPM_COLOUR_COUNT "XPM: colour count does not match header"
+# define ERR_XPM_ROW_LEN "XPM: pixel row length does not match header"
+# define ERR_XPM_ROW_COUNT "XPM: pixel row count does not match header"
+# define ERR_XPM_LOAD "XPM: could not load texture"
 
 # define KEY_ESC 65307
 # define FOV 0.66
