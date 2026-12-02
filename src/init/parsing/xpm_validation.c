@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 09:55:41 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 10:19:29 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:50:15 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ static int	line_len(char *line)
 	return (end - start - 1);
 }
 
-/* "width height ncolors cpp" */
 static int	parse_header(char *line, int *head)
 {
 	int	i;
@@ -52,7 +51,6 @@ static int	parse_header(char *line, int *head)
 	return (*skip_whitespace(line) == '"');
 }
 
-/* height lines: width * cpp */
 static void	check_pixel_rows(t_game *game, int fd, int *header, char *xpm_line)
 {
 	int		i;
@@ -72,7 +70,8 @@ static void	check_pixel_rows(t_game *game, int fd, int *header, char *xpm_line)
 		xpm_line = get_next_line(fd, &gnl_err);
 		i++;
 	}
-	free(xpm_line);
+	if (xpm_line && ft_strchr(xpm_line, '\"'))
+		i = -1;
 	if (gnl_err || i != header[1])
 		close(fd);
 	if (gnl_err)
