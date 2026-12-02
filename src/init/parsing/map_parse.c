@@ -107,7 +107,7 @@ void	parse_map(t_game *game, int fd)
 
 	gnl_error = 0;
 	map_line = get_next_line(fd, &gnl_error);
-	while (!gnl_error && map_line && *map_line == '\n')
+	while (!gnl_error && map_line && is_blank(strip_newline(map_line)))
 	{
 		free(map_line);
 		map_line = get_next_line(fd, &gnl_error);
