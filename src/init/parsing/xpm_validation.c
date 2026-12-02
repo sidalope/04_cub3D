@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 09:55:41 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 09:56:38 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:16:49 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int	line_len(char *line)
 }
 
 /* "width height ncolors cpp" */
-static int	parse_header(char *line, int *dims)
+static int	parse_header(char *line, int *head)
 {
 	int	i;
 
@@ -39,10 +39,13 @@ static int	parse_header(char *line, int *dims)
 	while (i < 4)
 	{
 		line = skip_whitespace(line);
-		dims[i] = 0;
-		while (ft_isdigit(*line) && dims[i] <= XPM_MAX)
-			dims[i] = dims[i] * 10 + (*line++ - '0');
-		if (dims[i] <= 0 || dims[i] > XPM_MAX)
+		head[i] = 0;
+		while (ft_isdigit(*line) && head[i] <= XPM_MAX)
+		{
+			head[i] = head[i] * 10 + (*line - '0');
+			line++;
+		}
+		if (head[i] <= 0 || head[i] > XPM_MAX)
 			return (0);
 		i++;
 	}

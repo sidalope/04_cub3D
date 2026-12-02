@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:49 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/01 13:23:55 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:13:51 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@
 # define KEY_LEFT 65361
 # define KEY_RIGHT 65363
 # define ROT_SPEED 0.25
-# define XPM_MAX 16384
+# define XPM_MAX 10000
 
 # include <stdio.h>
 # include <errno.h>
@@ -48,11 +48,6 @@
 # include "mlx.h"
 # include <math.h>
 
-/*
-t_config_line and t_side can be conflated in
-the future if there is certainty that t_side will 
-never be accessed at index 4
-*/
 typedef enum e_config_line
 {
 	EMPTY_LINE = -2,

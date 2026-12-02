@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:30:10 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/01 12:53:41 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:08:32 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,7 @@ static int	validate_chars(t_game *game, char *str, int row_n, int *n_players)
 			game->config.spawn_x = col;
 			game->config.spawn_y = row_n;
 			set_player_dir(game, str[col]);
+			str[col] = '0';
 		}
 		col++;
 	}
