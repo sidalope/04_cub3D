@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:49 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 13:50:31 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:14:07 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@
 # define ERR_FILEOP "Cannot open file"
 # define ERR_DOUBLE_CONFIG "Setting already exists. Error on line"
 # define ERR_CONFIG_MISSING "Missing config line"
+# define ERR_CONFIG_UNKNOWN "Unknown config line"
 # define ERR_CONFIG_UNKNOWN "Unknown config line"
 # define ERR_INVALID_COLOUR_CONFIG "Malformed .cub colour config. Error on line"
 # define ERR_TEX_EXT "Texture must be an .xpm file"

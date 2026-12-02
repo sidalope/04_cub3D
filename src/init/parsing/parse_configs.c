@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 19:32:10 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/01 12:48:31 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:18:33 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static int	parse_config_str(t_game *game, char *line)
 		return (2);
 	if ((type == F_LINE && game->config.floor_color != -1)
 		|| (type == C_LINE && game->config.ceil_color != -1))
-		return (0);
+		exit_error(game, line, ERR_DOUBLE_CONFIG);
 	if (type == F_LINE && game->config.floor_color == -1)
 		return (parse_colour(game, line, F_LINE), 1);
 	if (type == C_LINE && game->config.ceil_color == -1)
@@ -59,25 +59,21 @@ static int	parse_config_str(t_game *game, char *line)
 			exit_syserror(game, NULL, ERR_MALLOC);
 		return (1);
 	}
+	exit_error(game, line, ERR_CONFIG_UNKNOWN);
 	return (0);
 }
 
-static int	parse_line(t_game *game, char *next_line, int *n_params_left)
+static void	parse_line(t_game *game, char *next_line, int *n_params_left)
 {
 	int		parseable;
 
 	parseable = -1;
-	if (!n_params_left)
-		return (0);
 	if (*n_params_left && next_line)
 	{
 		parseable = parse_config_str(game, next_line);
 		if (parseable == 1)
 			(*n_params_left)--;
-		else if (parseable == 0)
-			return (0);
 	}
-	return (1);
 }
 
 void	parse_configs(t_game *game, int fd)
