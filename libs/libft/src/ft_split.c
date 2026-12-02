@@ -65,9 +65,11 @@ char	**ft_split(char const *s, char c)
 	size_t	ii;
 	char	**strings;
 
+	if (!s)
+		return (NULL);
 	i = 0;
 	ii = 0;
-	strings = (char **) malloc((count_strings(s, c) + 1) * sizeof(char *));
+	strings = ft_calloc(count_strings(s, c) + 1, sizeof(char *));
 	if (!strings)
 		return (NULL);
 	while (s[i])
@@ -77,13 +79,11 @@ char	**ft_split(char const *s, char c)
 			strings[ii] = malloc(wordlen(s + i, c) + 1);
 			if (!strings[ii])
 				return (free_split(strings, ii));
-			ft_strlcpy(strings[ii], s + i, wordlen(s + i, c) + 1);
-			ii++;
+			ft_strlcpy(strings[ii++], s + i, wordlen(s + i, c) + 1);
 			i += wordlen(s + i, c);
 		}
 		else
 			i++;
 	}
-	strings[ii] = (void *) 0;
 	return (strings);
 }

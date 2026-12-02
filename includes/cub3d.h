@@ -38,6 +38,7 @@
 # define KEY_LEFT 65361
 # define KEY_RIGHT 65363
 # define ROT_SPEED 0.25
+# define XPM_MAX 16384
 
 # include <stdio.h>
 # include <errno.h>
@@ -169,6 +170,7 @@ void			parse_configs(t_game *game, int fd);
 void			parse_map(t_game *game, int fd);
 void			parse_colour(t_game *game, char *rgb, int index);
 void			validate_textures(t_game *game);
+void			validate_xpm(t_game *game, int fd);
 void			validate_map(t_game *game);
 
 // Rendering

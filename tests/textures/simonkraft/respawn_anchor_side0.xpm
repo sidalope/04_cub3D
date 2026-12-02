@@ -1,6 +1,6 @@
 /* XPM */
 static char * respawn_anchor_side0_xpm[] = {
-"64 64 251 2",
+  "   64 64 251 2",
 "  	c #231349",
 ". 	c #221247",
 "+ 	c #160A33",
