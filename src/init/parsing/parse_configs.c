@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 19:32:10 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 23:05:11 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 23:44:46 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,8 +62,7 @@ static int	parse_config_str(t_game *game, char *line)
 		exit_error(game, line, ERR_DOUBLE_CONFIG);
 	if (type == F_LINE || type == C_LINE)
 		return (parse_colour(game, line, type), 1);
-	if (type == NO_LINE || type == SO_LINE
-        || type == WE_LINE || type == EA_LINE)
+	if (type >= NO_LINE && type <= EA_LINE)
 	{
 		if (game->config.tex[type] != 0)
 			exit_error(game, line, ERR_DOUBLE_CONFIG);

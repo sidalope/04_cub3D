@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:49 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 22:05:39 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 23:47:07 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,6 @@ typedef enum e_side
 	E
 }	t_side;
 
-
 typedef struct s_config
 {
 	char	**map;
@@ -136,7 +135,7 @@ typedef struct s_ray
 	int		side;
 }	t_ray;
 
-typedef struct	s_col
+typedef struct s_col
 {
 	t_img	*tex;
 	int		line_h;

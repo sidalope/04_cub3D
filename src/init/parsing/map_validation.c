@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:30:10 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 10:08:32 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 23:45:38 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ val wall integrity
 */
 
 /* Check that no player or floor tiles are touching empty space */
-static void	validate_map_walls(t_game *game, char** map)
+static void	validate_map_walls(t_game *game, char **map)
 {
 	size_t	i;
 	size_t	ii;
@@ -37,7 +37,7 @@ static void	validate_map_walls(t_game *game, char** map)
 			}
 			else if (map[i][ii] == '0' || map[i][ii] == 'N'
 				|| map[i][ii] == 'S' || map[i][ii] == 'E' || map[i][ii] == 'W')
-			{	
+			{
 				if (map[i][ii + 1] == ' ' || map[i][ii - 1] == ' '
 					|| map[i + 1][ii] == ' ' || map[i - 1][ii] == ' ')
 					exit_error(game, map[i], ERR_MAP_OPEN);
@@ -71,7 +71,7 @@ static int	validate_chars(t_game *game, char *str, int row_n, int *n_players)
 			&& str[col] != 'N' && str[col] != 'E' && str[col] != 'S'
 			&& str[col] != 'W')
 			return (0);
-		if (str[col] == 'N' || str[col] == 'E' || str[col] == 'S' 
+		if (str[col] == 'N' || str[col] == 'E' || str[col] == 'S'
 			|| str[col] == 'W')
 		{
 			*n_players += 1;

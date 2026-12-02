@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 14:22:28 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 14:37:40 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 23:45:05 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 static void	clean_init(t_game *game)
 {
 	ft_bzero(game, sizeof(t_game));
-	game->config.floor_colour  = -1;
-	game->config.ceil_colour  = -1;
+	game->config.floor_colour = -1;
+	game->config.ceil_colour = -1;
 }
 
 void	init(t_game *game, char *cub_file)

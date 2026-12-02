@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 19:31:53 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 12:54:55 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 23:46:11 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ void	parse_map(t_game *game, int fd)
 {
 	int		gnl_error;
 	char	*map_line;
-	
+
 	gnl_error = 0;
 	map_line = get_next_line(fd, &gnl_error);
 	while (!gnl_error && map_line && *map_line == '\n')
