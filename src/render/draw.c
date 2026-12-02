@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:57:55 by aoneil            #+#    #+#             */
-/*   Updated: 2026/12/01 11:45:56 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:38:00 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ static void	draw_background(t_game *game)
 	while (y < WIN_HEIGHT)
 	{
 		if (y < WIN_HEIGHT / 2)
-			color = game->config.ceil_color;
+			color = game->config.ceil_colour;
 		else
-			color = game->config.floor_color;
+			color = game->config.floor_colour;
 		x = 0;
 		while (x < WIN_WIDTH)
 		{

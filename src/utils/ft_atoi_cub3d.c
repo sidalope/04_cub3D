@@ -6,19 +6,9 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 22:27:01 by abisiani          #+#    #+#             */
-/*   Updated: 2026/11/16 20:15:01 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 23:21:51 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-static int	skip_whitespace(const char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i] == ' ' || str[i] == '\t')
-		i++;
-	return (i);
-}
 
 int	ft_atoi_cub3d(const char *str)
 {
@@ -26,7 +16,7 @@ int	ft_atoi_cub3d(const char *str)
 	int		integer;
 	int		minus;
 
-	i = skip_whitespace(str);
+	i = 0;
 	integer = 0;
 	minus = 0;
 	if (str[i])

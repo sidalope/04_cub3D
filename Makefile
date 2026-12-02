@@ -6,7 +6,7 @@
 #    By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/11 11:28:24 by abisiani          #+#    #+#              #
-#    Updated: 2026/12/01 13:23:39 by abisiani         ###   ########.fr        #
+#    Updated: 2026/12/02 22:07:15 by abisiani         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -34,13 +34,13 @@ MAIN_FILES		= cub3d.c
 DEBUG_FILES		= debug_print_configs.c debug_print_llist.c
 ERROR_FILES		= error.c
 UTILS_FILES		= clean_up.c ft_atoi_cub3d.c is_whitespace.c skip_whitespace.c\
-					strip_newline.c strip_whitespace.c
-INIT_FILES		= init.c init_mlx.c
+					strip_newline.c
+INIT_FILES		= init.c init_mlx.c init_player.c
 PARSING_FILES	= parse_cub.c parse_configs.c parse_colours.c map_parse.c\
 					map_validation.c tex_validation.c xpm_validation.c
 TEST_FILES		= test.c
 
-RENDER_FILES	= screen.c draw.c hooks.c init_player.c raycast.c draw_walls.c\
+RENDER_FILES	= screen.c draw.c hooks.c raycast.c draw_walls.c\
 					move.c textures.c
 
 MAIN 		= $(addprefix $(SRC_DIR)/, $(MAIN_FILES))

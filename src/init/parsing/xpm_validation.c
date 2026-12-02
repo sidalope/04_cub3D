@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 09:55:41 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 14:01:34 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 22:04:44 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ static int	parse_header(char *line, int *head)
 	line++;
 	while (i < 4)
 	{
-		line = skip_whitespace(line);
+		line = skip_wspace(line);
 		head[i] = 0;
 		while (ft_isdigit(*line) && head[i] <= XPM_MAX)
 		{
@@ -48,7 +48,7 @@ static int	parse_header(char *line, int *head)
 			return (0);
 		i++;
 	}
-	return (*skip_whitespace(line) == '"');
+	return (*skip_wspace(line) == '"');
 }
 
 static void	check_pixel_rows(t_game *game, int fd, int *header, char *xpm_line)
@@ -70,8 +70,7 @@ static void	check_pixel_rows(t_game *game, int fd, int *header, char *xpm_line)
 		xpm_line = get_next_line(fd, &gnl_err);
 		i++;
 	}
-	if (xpm_line && ft_strchr(xpm_line, '\"'))
-		i = -1;
+	i += xpm_line && ft_strchr(xpm_line, '"');
 	free(xpm_line);
 	if (gnl_err || i != header[1])
 		close(fd);

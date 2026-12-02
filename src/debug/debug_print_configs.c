@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 13:09:54 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/01 12:54:08 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:37:30 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,8 @@ void	debug_print_configs(t_game *game)
 	printf("texture file 3: %s\n", game->config.tex[2]);
 	printf("texture file 4: %s\n", game->config.tex[3]);
 	printf("\n");
-	printf("ceiling colour: %i\n", game->config.ceil_color);
-	printf("floor colour: %i\n", game->config.floor_color);
+	printf("ceiling colour: %i\n", game->config.ceil_colour);
+	printf("floor colour: %i\n", game->config.floor_colour);
 	print_map(game);
 	printf("spawn x: %i\n", game->config.spawn_x);
 	printf("spawn y: %i\n", game->config.spawn_y);

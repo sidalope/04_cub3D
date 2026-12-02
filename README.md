@@ -73,7 +73,7 @@ C 225,30,0
 
 - Each identifier appears exactly once.
 - They can come in any order, with optional blank lines between.
-- Each line contains in order: its identifier, a space or a tab, the value (see the table).
+- Each line contains in order: its identifier, a space, and the value (see the table).
 - A texture config specifies one path and the file must exist and load as an image.
 - A colour is three whole numbers from 0 to 255, separated by commas, e.g. `220,100,0`.
 

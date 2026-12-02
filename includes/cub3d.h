@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:49 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 14:14:07 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 22:05:39 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,8 +92,8 @@ typedef struct s_config
 	int		spawn_y;
 	t_side	spawn_dir;
 	char	*tex[4];
-	int		floor_color;
-	int		ceil_color;
+	int		floor_colour;
+	int		ceil_colour;
 	char	*config_buf;
 	t_list	*map_lines;
 }	t_config;
@@ -166,9 +166,8 @@ void			exit_syserror(t_game *game, char *context, char *error_id);
 void			clean_up(t_game *game);
 int				ft_atoi_cub3d(const char *str);
 int				is_whitespace(char c);
-char			*skip_whitespace(char *str);
-void			strip_newline(char *str);
-void			strip_space_and_newl(char *str);
+char			*skip_wspace(char *str);
+char			*strip_newline(char *str);
 
 // Initialisation
 void			init(t_game *game, char *cub_file);

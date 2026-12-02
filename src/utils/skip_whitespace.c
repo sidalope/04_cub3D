@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   skip_whitespace.c                                  :+:      :+:    :+:   */
+/*   skip_wspace.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,14 +12,14 @@
 
 #include "cub3d.h"
 
-char	*skip_whitespace(char *str)
+char	*skip_wspace(char *str)
 {
 	int	i;
 
 	i = 0;
 	if (!str)
 		return (NULL);
-	while (str[i] == ' ' || str[i] == '\t' || str[i] == '\v')
+	while (str[i] == ' ' || str[i] == '\t')
 		i++;
 	return (str + i);
 }
