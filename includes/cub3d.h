@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 12:09:49 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 10:44:06 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:15:32 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # define WIN_WIDTH 600
 # define WIN_HEIGHT 400
-// make syscall err codes more explicit
 # define ERR_MALLOC "Malloc failure"
 # define ERR_READ "Read failure"
 # define ERR_USEAGE "Useage: ./cub3d <path>/<map name>.cub"
