@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:10:38 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 09:56:51 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:21:30 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static void	open_and_check_xpm(t_game *game, char *xpm_file)
 	get_next_line(-1, &gnl_err);
 }
 
-/* Check each unique texture file for mlx breaking malformations */
+/* Check every texture file for mlx breaking malformations */
 void	validate_textures(t_game *game)
 {
 	int 	i;

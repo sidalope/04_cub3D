@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 19:31:53 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 12:06:37 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:54:55 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ static void	save_map(t_game *game)
 		game->config.map[i] = malloc(game->config.map_w + 1);
 		if (!game->config.map[i])
 			exit_syserror(game, NULL, ERR_MALLOC);
-		game->config.map[i][game->config.map_w + 1] = 0;
+		game->config.map[i][game->config.map_w] = 0;
 		ft_memset(game->config.map[i], ' ', game->config.map_w);
 		ft_memcpy(game->config.map[i], tmp->content, ft_strlen(tmp->content));
 		tmp = tmp->next;

@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 15:04:43 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 11:55:26 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:52:10 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,8 @@ void	clean_up(t_game *game)
 	if (!game)
 		return ;
 	wipe_mlx(game);
+	get_next_line(-1, &i);
+	i = 0;
 	while (i < 4)
 	{
 		if (game->config.tex[i])
@@ -51,11 +53,10 @@ void	clean_up(t_game *game)
 	if (game->cub_fd != -1)
 		close(game->cub_fd);
 	free(game->config.config_buf);
-	get_next_line(-1, &i);
 	if(game->config.map_lines)
 		ft_lstclear(&game->config.map_lines, free);
-	while (game->config.map_h && i < game->config.map_h)
+	i = 0;
+	while (game->config.map && game->config.map[i] && i < game->config.map_h)
 		free(game->config.map[i++]);
-	if (game->config.map_h)
-		free(game->config.map);
+	free(game->config.map);
 }
