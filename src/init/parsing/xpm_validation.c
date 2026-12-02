@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 09:55:41 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 13:50:15 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:01:34 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,7 @@ static void	check_pixel_rows(t_game *game, int fd, int *header, char *xpm_line)
 	}
 	if (xpm_line && ft_strchr(xpm_line, '\"'))
 		i = -1;
+	free(xpm_line);
 	if (gnl_err || i != header[1])
 		close(fd);
 	if (gnl_err)
