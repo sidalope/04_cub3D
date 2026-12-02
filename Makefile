@@ -110,6 +110,7 @@ valgrind: $(NAME)
 	$(info )
 	$(info MAP=tests/maps/valid/cheese_maze.cub)
 	$(info make valgrind TEST_MAP=$$MAP)
+	$(info Add SUPPRESS=1 to hide X11 internals, see tests/mlx.supp)
 	$(info )
 	valgrind\
 		--leak-check=full\
@@ -117,6 +118,7 @@ valgrind: $(NAME)
 		--track-fds=yes\
 		--errors-for-leak-kinds=all\
 		--log-file="tests/output/single_valgrind.txt"\
+		$(if $(SUPPRESS),--suppressions=tests/mlx.supp)\
 		./cub3D $(TEST_MAP)
 
 FORCE:

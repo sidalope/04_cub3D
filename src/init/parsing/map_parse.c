@@ -6,7 +6,7 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 19:31:53 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/02 10:56:16 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:06:37 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,23 +50,20 @@ static void	check_remainder(t_game *game, int fd)
 static void	save_map(t_game *game)
 {
 	int		i;
-	int		line_len;
 	t_list	*tmp;
 
 	i = 0;
-	line_len = 0;
 	tmp = game->config.map_lines;
-	
 	game->config.map_h = ft_lstsize(tmp);
 	game->config.map = ft_calloc(game->config.map_h + 1, sizeof(char *));
 	if (!game->config.map)
 		exit_syserror(game, NULL, ERR_MALLOC);
 	while (tmp)
 	{
-		line_len = ft_strlen(tmp->content);
-		game->config.map[i] = calloc(line_len + 1, 1);
+		game->config.map[i] = malloc(game->config.map_w + 1);
 		if (!game->config.map[i])
 			exit_syserror(game, NULL, ERR_MALLOC);
+		game->config.map[i][game->config.map_w + 1] = 0;
 		ft_memset(game->config.map[i], ' ', game->config.map_w);
 		ft_memcpy(game->config.map[i], tmp->content, ft_strlen(tmp->content));
 		tmp = tmp->next;

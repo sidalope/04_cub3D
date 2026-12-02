@@ -6,19 +6,17 @@
 /*   By: abisiani <abisani@student.42.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 15:04:43 by abisiani          #+#    #+#             */
-/*   Updated: 2026/12/01 12:08:20 by abisiani         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:55:26 by abisiani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	clean_up(t_game *game)
+void	wipe_mlx(t_game *game)
 {
 	int		i;
 
 	i = 0;
-	if (!game)
-		return ;
 	while (i < 4)
 	{
 		if (game->tex[i].ptr)
@@ -34,6 +32,16 @@ void	clean_up(t_game *game)
 		mlx_destroy_display(game->mlx);
 		free(game->mlx);
 	}
+}
+
+void	clean_up(t_game *game)
+{
+	int 	i;
+
+	i = 0;
+	if (!game)
+		return ;
+	wipe_mlx(game);
 	while (i < 4)
 	{
 		if (game->config.tex[i])
@@ -46,5 +54,8 @@ void	clean_up(t_game *game)
 	get_next_line(-1, &i);
 	if(game->config.map_lines)
 		ft_lstclear(&game->config.map_lines, free);
-	// destroy game->config.map
+	while (game->config.map_h && i < game->config.map_h)
+		free(game->config.map[i++]);
+	if (game->config.map_h)
+		free(game->config.map);
 }
