@@ -18,7 +18,7 @@ LDFLAGS 	= -L$(MLX_DIR)
 LDLIBS 		= -lmlx -lXext -lX11 -lm
 
 NAME 			= cub3D
-TEST_MAP		= tests/maps/valid/library.cub
+TEST_MAP		= maps/valid/library.cub
 
 LIBS_DIR 	= libs
 LIBFT_DIR 	= $(LIBS_DIR)/libft
@@ -99,7 +99,7 @@ test: $(NAME)
 	$(info Running with TEST_MAP pointing to: $(TEST_MAP))
 	$(info To change map:)
 	$(info )
-	$(info MAP=tests/maps/valid/cheese_maze.cub)
+	$(info MAP=maps/valid/cheese_maze.cub)
 	$(info make test TEST_MAP=$$MAP)
 	$(info )
 	./$(NAME) $(TEST_MAP)
@@ -108,7 +108,7 @@ valgrind: $(NAME)
 	$(info Running with TEST_MAP pointing to: $(TEST_MAP))
 	$(info To change map:)
 	$(info )
-	$(info MAP=tests/maps/valid/cheese_maze.cub)
+	$(info MAP=maps/valid/cheese_maze.cub)
 	$(info make valgrind TEST_MAP=$$MAP)
 	$(info Add SUPPRESS=1 to hide X11 internals, see tests/mlx.supp)
 	$(info )

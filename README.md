@@ -28,7 +28,7 @@ make
 Run it with a .cub scene file (detailed below):
 
 ```sh
-./cub3D tests/maps/valid/subject_map.cub
+./cub3D maps/valid/subject_map.cub
 ```
 
 Clean build files:
@@ -60,10 +60,10 @@ A `.cub` file describes a level. It has two parts: first six **configuration ele
 
 For example:
 ```
-NO tests/textures/wolfenstein/grey_stone.xpm
-SO tests/textures/wolfenstein/red_brick.xpm
-WE tests/textures/wolfenstein/wood.xpm
-EA tests/textures/wolfenstein/mossy.xpm
+NO textures/wolfenstein/grey_stone.xpm
+SO textures/wolfenstein/red_brick.xpm
+WE textures/wolfenstein/wood.xpm
+EA textures/wolfenstein/mossy.xpm
 
 F 220,100,0
 C 225,30,0
@@ -152,7 +152,7 @@ static char *example_xpm[] = {
   Use hex colours (`#RRGGBB`). Colour names shorter than four letters (e.g. `red`) are rejected, and names MiniLibX doesn't know are drawn black.
 - **Pixel rows**: exactly `<height>` rows, each exactly `<width>` × `<chars per pixel>` characters between the quotes. Rows should only use keys defined in the colour lines.
 - Nothing may follow the last row except the closing `};` (on the same line or the next).
-- The pixel rows are built with keys, which in turn correspond to their colours. The pixel rows define an image drawn in keys where every key is represented by a pixel of its colour. See examples in `tests/textures/` for clarifications.
+- The pixel rows are built with keys, which in turn correspond to their colours. The pixel rows define an image drawn in keys where every key is represented by a pixel of its colour. See examples in `textures/` for clarifications.
 
 
 ## Resources

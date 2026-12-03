@@ -32,7 +32,7 @@ fail() {
 printf "~~ Valgrind Tests ~~\n\n" > "$LOG"
 
 run_cub() {
-	local name=${1#tests/maps/}
+	local name=${1#maps/}
 	vglog="$VG_DIR/${name//\//_}.txt"
 	local cmd=(valgrind
 		--leak-check=full
@@ -81,11 +81,11 @@ if [ ! -x "$BIN" ]; then
 	exit 1
 fi
 
-for cub in tests/maps/valid/*.cub; do
+for cub in maps/valid/*.cub; do
 	test_valid "$cub"
 done
 
-for cub in tests/maps/invalid/*; do
+for cub in maps/invalid/*; do
 	test_invalid "$cub"
 done
 
@@ -101,9 +101,9 @@ if [ "$(id -u)" -eq 0 ]; then
 else
 	trap cleanup_perm EXIT
 	mkdir -p "$PERM_DIR"
-	cp tests/maps/valid/subject_map.cub "$PERM_DIR/no_read.cub"
-	cp tests/textures/test/north.xpm "$PERM_DIR/no_read.xpm"
-	sed "s#^NO .*#NO $PERM_DIR/no_read.xpm#" tests/maps/valid/subject_map.cub \
+	cp maps/valid/subject_map.cub "$PERM_DIR/no_read.cub"
+	cp textures/test/north.xpm "$PERM_DIR/no_read.xpm"
+	sed "s#^NO .*#NO $PERM_DIR/no_read.xpm#" maps/valid/subject_map.cub \
 		> "$PERM_DIR/no_read_texture.cub"
 	chmod 000 "$PERM_DIR/no_read.cub" "$PERM_DIR/no_read.xpm"
 	test_invalid "$PERM_DIR/no_read.cub"
