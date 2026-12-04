@@ -6,23 +6,11 @@
 /*   By: aoneil <aoneil@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:59:39 by aoneil            #+#    #+#             */
-/*   Updated: 2026/12/02 16:04:53 by aoneil           ###   ########.fr       */
+/*   Updated: 2026/12/04 09:46:52 by aoneil           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
-/* E red, W green, S blue, N yellow */
-// static int	wall_color(t_ray *r)
-// {
-// 	if (r->side == 0 && r->dir_x > 0)
-// 		return(0xC0392B);
-// 	if (r->side == 0)
-// 		return(0x27AE60);
-// 	if (r->dir_y >0)
-// 		return (0x2980B9);
-// 	return (0xF1C40F);
-// }
 
 static t_img	*wall_tex(t_game *g, t_ray *r)
 {
@@ -50,45 +38,6 @@ static int	calc_tex_x(t_game *g, t_ray *r, t_img *tex)
 		tex_x = tex->width - tex_x -1;
 	return (tex_x);
 }
-
-// static void	draw_column(t_game *g, t_ray *r, int x)
-// {
-// 	int		line_h;
-// 	int		start;
-// 	int		end;
-// 	int		color;
-// 	t_img	*tex;
-
-// 	line_h = (int)(WIN_HEIGHT / r->perp_dist);
-// 	start = WIN_HEIGHT / 2 - line_h / 2;
-// 	if (start < 0)
-// 		start = 0;
-// 	end = WIN_HEIGHT / 2 + line_h / 2;
-// 	if (end >= WIN_HEIGHT)
-// 		end = WIN_HEIGHT - 1;
-// 	// color = wall_color(r);
-// 	tex = wall_tex(g, r);
-// 	color = get_tex_pixel(tex, calc_tex_x(g,r,tex), tex->height / 2);
-// 	while (start <= end)
-// 	{
-// 		put_pixel(&g->screen, x, start, color);
-// 		start++;
-// 	}
-// }
-
-// void		draw_walls(t_game *g)
-// {
-// 	t_ray	r;
-// 	int		x;
-
-// 	x = 0;
-// 	while (x < WIN_WIDTH)
-// 	{
-// 		cast_ray(g,&r,x);
-// 		draw_column(g,&r,x);
-// 		x++;
-// 	}
-// }
 
 static void	init_col(t_game *g, t_ray *r, t_col *c)
 {
